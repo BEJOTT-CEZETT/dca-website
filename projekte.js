@@ -259,7 +259,7 @@ const PROJEKTE = [
         untertitel: "Umbau eines Doppelhauses in Köln",
         auftraggeber: "Privat",
         ort: "Köln",
-        bgf: "280 m²",
+        bgf: "240 m²",
         lph: "1-3 und 5-9",
         status: "2011 fertiggestellt",
         team: "Lisa Donnerhack und Bartosz Czempiel",
