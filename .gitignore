@@ -23,3 +23,6 @@ projekte/*/test-*.html
 
 # Archivierte Projektseiten (lokal)
 projekte/*/archiv/
+
+# Testseiten im Hauptordner, nicht veroeffentlichen
+/test-*.html
