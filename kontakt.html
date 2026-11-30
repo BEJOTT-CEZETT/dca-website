@@ -149,6 +149,12 @@
             .kontakt-links a { font-size: 1.4rem; padding: 0 1rem; }
             .kontakt-info .qr-code { width: 8rem; }
         }
+        /* Mobil: normaler Fließtext im Light-Schnitt; Fettes bleibt fett */
+        @media (max-width: 900px) {
+            body { font-weight: 300; }
+            strong, b { font-weight: 700; }
+            .kontakt-links a { font-weight: 300; }
+        }
     </style>
 </head>
 <body>
