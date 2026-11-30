@@ -78,9 +78,20 @@ def finde_textdatei():
 
 
 def parse_info(pfad):
+    """Liest die Projektdaten; ein Jahr im Status (z. B. "2022 abgeschlossen") wandert in das Feld Jahr."""
+    daten = _parse_info_roh(pfad)
+    m = re.search(r"\b(19|20)\d{2}\b", daten.get("status", ""))
+    if m:
+        if not daten.get("jahr"):
+            daten["jahr"] = m.group(0)
+        daten["status"] = re.sub(r"\s+", " ", daten["status"].replace(m.group(0), "")).strip()
+    return daten
+
+
+def _parse_info_roh(pfad):
     daten = {
         "titel": "", "untertitel": "", "auftraggeber": "",
-        "ort": "", "bgf": "", "lph": "", "status": "",
+        "ort": "", "bgf": "", "lph": "", "status": "", "jahr": "",
         "team": "", "fotos": "", "auszeichnung": "", "beschreibung": "",
     }
     with open(pfad, encoding="utf-8") as f:
@@ -107,8 +118,8 @@ def parse_info(pfad):
 
     felder = {
         "Auftraggeber": "auftraggeber", "Ort": "ort", "Standort": "ort",
-        "BGF": "bgf", "NUF": "bgf", "LPH": "lph", "Leistungsphase": "lph",
-        "Status": "status", "Team": "team", "Fotos": "fotos",
+        "BGF": "bgf", "NUF": "bgf", "Fläche": "bgf", "LPH": "lph", "Leistungsphase": "lph",
+        "Status": "status", "Jahr": "jahr", "Team": "team", "Fotos": "fotos",
         "Auszeichnung": "auszeichnung", "Beschreibung": "beschreibung",
         "Projektbeschreibung": "beschreibung",
     }
@@ -211,10 +222,11 @@ def projektseite_erstellen(ziel_pfad, daten, ordnername, anzahl):
 
     # Projektdaten-Block ersetzen (leere Felder werden automatisch ausgeblendet)
     felder_anzeige = [
+        ("Jahr", daten["jahr"]),
         ("Auftraggeber", daten["auftraggeber"]),
         ("Ort", daten["ort"]),
-        ("BGF", daten["bgf"]),
-        ("LPH", daten["lph"]),
+        ("Fläche", daten["bgf"]),
+        ("Leistungsphase", daten["lph"]),
         ("Status", daten["status"]),
     ]
     zeilen_pd = [f"{label}: {wert}" for label, wert in felder_anzeige if wert]
