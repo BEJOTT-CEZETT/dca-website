@@ -364,6 +364,9 @@
     const ZOOM_AKTIV = false;
     function zumNaechstenBild(wrap) {
         const wraps = Array.from(bilderSpalte.querySelectorAll('.bild-wrap:not([style*="none"]), .projekt-text-block'));
+        // Mobil: Projektdaten unten als letzte Station, danach geht es wieder nach oben
+        const infoUnten = document.querySelector('.projekt-info');
+        if (window.innerWidth <= 900 && infoUnten) wraps.push(infoUnten);
         const i = wraps.indexOf(wrap);
         if (i < 0 || wraps.length < 2) return;
         const ziel = wraps[(i + 1) % wraps.length];
@@ -375,7 +378,13 @@
         } else {
             // Mobil: Bild senkrecht mittig im sichtbaren Bereich zwischen Kopf und Menüleiste
             const img = ziel.querySelector('img') || ziel;
-            const r = img.getBoundingClientRect();
+            let r = img.getBoundingClientRect();
+            // Konzepttext mit Titel darüber: ab dem Titel anzeigen
+            const kopfOben = ziel.previousElementSibling;
+            if (kopfOben && kopfOben.id === 'mobilKopf') {
+                const k = kopfOben.getBoundingClientRect();
+                r = { top: k.top, height: r.bottom - k.top };
+            }
             const pos = getComputedStyle(headerEl).position;
             const oben = (pos === 'fixed' || pos === 'sticky') ? headerH : 0;
             const nav = document.getElementById('bottom-nav');
@@ -560,6 +569,15 @@
     // Nach dem Befüllen der Galerie ausführen
     setTimeout(mobileReihenfolge, 0);
     window.addEventListener('resize', mobileReihenfolge);
+    // Mobil: Klick auf die Projektdaten führt zurück zum ersten Bild (Links bleiben normal klickbar)
+    (function () {
+        const info = document.querySelector('.projekt-info');
+        if (!info) return;
+        info.addEventListener('click', e => {
+            if (window.innerWidth > 900 || e.target.closest('a')) return;
+            zumNaechstenBild(info);
+        });
+    })();
 
     </script>
     <script>
