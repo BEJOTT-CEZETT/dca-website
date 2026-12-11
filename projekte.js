@@ -217,7 +217,7 @@ const PROJEKTE = [
         fotos: "Roland Unterbusch",
         auszeichnung: "",
         beschreibung: "Das eingeschossige Einfamilienhaus aus den 70er Jahren wurde vollständig umgebaut. Dazu erfuhr das im Grundriss L-förmige Gebäude eine komplette Neustrukturierung des inneren und äußeren Erscheinungsbildes. Fließend ineinander übergehende Raumabfolgen und variierend hohe Räume prägen die offenen Wohnbereiche im Erdgeschoss. Durch die Aufstockung wurde zusätzlicher Wohnraum geschaffen. Die dunkle Putzfassade ist eine Reminiszenz an die alten, teilweise vollständig mit Schiefer verkleideten Häuser, die typisch für die Region um Solingen sind.",
-        bilder: 10
+        bilder: 16
     },
 
    
