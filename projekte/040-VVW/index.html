@@ -296,7 +296,10 @@
             display: block; max-width: 100%; height: auto;
             outline: 1px solid rgba(0,0,0,0.1); outline-offset: -1px; transition: opacity .3s;
         }
-        .projekt-nav a:hover .nav-bild img { opacity: .85; }
+        /* Vorschaubilder in Schwarz-Weiß, beim Darüberfahren farbig */
+        .projekt-nav .nav-bild img { filter: grayscale(100%); transition: filter .4s ease; }
+        .projekt-nav a:hover .nav-bild img,
+        .projekt-nav a:focus-visible .nav-bild img { filter: grayscale(0%); }
         @media (min-width: 901px) {
             /* gleiche Breite und Lage wie die Projektbilder, unabhängig vom Bildformat des Projekts */
             .projekt-abschluss { width: min(75%, calc(100vw - 74rem)) !important; max-width: none !important; }
