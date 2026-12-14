@@ -322,16 +322,23 @@
     </nav>
 
     <script>
-    const BILDANZAHL = 16;
+    // Bildfolge: DCA (2)–(4) sind in Bestand und Umbau aufgeteilt und stehen untereinander
+    const BILDDATEIEN = [
+        'DCA (1).jpg',
+        'DCA (2) 1_Bestand.jpg', 'DCA (2) 2_Umbau.jpg',
+        'DCA (3) 1_Bestand.jpg', 'DCA (3) 2_Umbau.jpg',
+        'DCA (4) 1_Bestand.jpg', 'DCA (4) 2_Umbau.jpg',
+        'DCA (5).jpg', 'DCA (6).jpg', 'DCA (7).jpg', 'DCA (8).jpg', 'DCA (9).jpg', 'DCA (10).jpg',
+        'DCA (11).jpg', 'DCA (12).jpg', 'DCA (13).jpg', 'DCA (14).jpg', 'DCA (15).jpg', 'DCA (16).jpg'
+    ];
+    const BILDANZAHL = BILDDATEIEN.length;
     // Alt-Text der Bilder: Projekttitel, Kurzbeschreibung, Büro
     const BILD_ALT = (document.querySelector('.projekt-info h2') || {textContent: document.title.split(' | ')[0]}).textContent.trim()
         + ', ' + ((document.querySelector('meta[name="description"]') || {content: ''}).content.split('. ')[0])
         + ' – Donnerhack Czempiel Architekten';
     const BILDORDNER = 'bilder/';
     const bildPfade = [];
-    for (let i = 1; i <= BILDANZAHL; i++) {
-        bildPfade.push(BILDORDNER + 'DCA (' + i + ').jpg');
-    }
+    BILDDATEIEN.forEach(name => bildPfade.push(BILDORDNER + name));
     const bilderSpalte = document.getElementById('bilderSpalte');
     bildPfade.forEach((src, index) => {
         const wrap = document.createElement('div');
