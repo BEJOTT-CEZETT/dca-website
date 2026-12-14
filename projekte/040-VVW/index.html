@@ -288,7 +288,7 @@
 
 
         /* Abschluss: nur noch vorheriges/nächstes Projekt mit Vorschaubild aus der Übersicht */
-        .projekt-nav { border-top: none; padding-top: 0; margin-top: 0; gap: 4rem; align-items: flex-end; justify-content: center; }
+        .projekt-nav { border-top: none; padding-top: 0; margin-top: 0; gap: 4rem; align-items: flex-start; justify-content: center; }
         .projekt-nav a.naechstes { margin-left: 0; }
         .projekt-nav a { max-width: none; flex: 0 1 auto; }
         .projekt-nav .nav-bild { display: block; margin-bottom: 1.6rem; }
@@ -304,7 +304,7 @@
         @media (max-width: 900px) {
             .projekt-nav { gap: 1.5rem; }
             .projekt-nav .nav-bild { margin-bottom: 0.8rem; }
-            .projekt-nav .nav-label { font-size: 0.9rem; }
+            .projekt-nav .nav-label { font-size: 0.8rem; white-space: nowrap; letter-spacing: 0.03em; }
             .projekt-nav .nav-titel { font-size: 1.2rem; }
         }
     </style>
