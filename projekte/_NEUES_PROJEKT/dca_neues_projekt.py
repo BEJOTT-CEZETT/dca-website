@@ -235,10 +235,6 @@ def projektseite_erstellen(ziel_pfad, daten, ordnername, anzahl):
         f'                <div class="info-block">\n'
         f'                    <h4>Projektdaten</h4>\n'
         f'                    <p>{pd_inhalt}</p>\n'
-        f'                </div>\n'
-        f'                <div class="info-block">\n'
-        f'                    <h4>Team</h4>\n'
-        f'                    <p>{daten["team"]}</p>\n'
         f'                </div>'
     )
 
@@ -270,11 +266,14 @@ def projektseite_erstellen(ziel_pfad, daten, ordnername, anzahl):
         flags=re.DOTALL
     )
     html = re.sub(
-        r'<div class="info-block">\s*<h4>Projektdaten</h4>.*?</div>\s*<div class="info-block">\s*<h4>Team</h4>.*?</div>',
+        r'<div class="info-block">\s*<h4>Projektdaten</h4>.*?</div>',
         projektdaten + foto_block,
         html,
         flags=re.DOTALL
     )
+
+    # Team steht in der linken Spalte unter den Projektdaten
+    html = html.replace("<p>TEAM</p>", f"<p>{daten['team']}</p>", 1)
 
     with open(ziel, "w", encoding="utf-8") as f:
         f.write(html)

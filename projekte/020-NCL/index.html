@@ -255,6 +255,57 @@
             .info-block p, .info-block .auszeichnung, .projekt-text-block p, .projekt-beschreibung p { font-weight: 300; }
         }
 
+        /* Abschluss nach dem letzten Bild: Team und Projektnavigation */
+        .projekt-abschluss .abschluss-team p { font-size: 1.5rem; line-height: 1.8; color: #000; margin: 0; }
+        .projekt-abschluss .abschluss-team a { color: inherit; }
+        .projekt-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 3rem;
+            margin-top: 5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(0,0,0,0.15);
+        }
+        .projekt-nav a { color: #000; text-decoration: none; display: block; max-width: 48%; }
+        .projekt-nav a.naechstes { text-align: right; margin-left: auto; }
+        .projekt-nav .nav-label {
+            display: block;
+            font-size: 1.1rem; font-weight: 700; letter-spacing: 0.05em;
+            text-transform: uppercase; margin-bottom: 0.5rem;
+        }
+        .projekt-nav .nav-titel {
+            display: block;
+            font-size: 1.5rem; line-height: 1.5;
+            text-transform: uppercase; letter-spacing: 0.01em;
+        }
+        .projekt-nav a:hover .nav-titel { text-decoration: underline; text-underline-offset: 0.3em; }
+        @media (max-width: 900px) {
+            .projekt-abschluss { order: 3; padding: 0 2rem 8rem; }
+            .projekt-info { padding-bottom: 3rem; }
+            .projekt-nav { margin-top: 3rem; }
+            .projekt-abschluss .abschluss-team p { font-weight: 300; }
+        }
+
+        /* Abschluss: nur noch vorheriges/nächstes Projekt mit Vorschaubild aus der Übersicht */
+        .projekt-nav { border-top: none; padding-top: 0; margin-top: 0; gap: 4rem; align-items: flex-end; justify-content: center; }
+        .projekt-nav a.naechstes { margin-left: 0; }
+        .projekt-nav a { max-width: none; flex: 0 1 auto; }
+        .projekt-nav .nav-bild { display: block; margin-bottom: 1.6rem; }
+        .projekt-nav .nav-bild img {
+            display: block; max-width: 100%; height: auto;
+            outline: 1px solid rgba(0,0,0,0.1); outline-offset: -1px; transition: opacity .3s;
+        }
+        .projekt-nav a:hover .nav-bild img { opacity: .85; }
+        @media (min-width: 901px) {
+            /* gleiche Breite und Lage wie die Projektbilder, unabhängig vom Bildformat des Projekts */
+            .projekt-abschluss { width: min(75%, calc(100vw - 74rem)) !important; max-width: none !important; }
+        }
+        @media (max-width: 900px) {
+            .projekt-nav { gap: 1.5rem; }
+            .projekt-nav .nav-bild { margin-bottom: 0.8rem; }
+            .projekt-nav .nav-label { font-size: 0.9rem; }
+            .projekt-nav .nav-titel { font-size: 1.2rem; }
+        }
     </style>
 </head>
 <body>
@@ -298,6 +349,9 @@
                     <p>Eine vorhandene, jedoch im Laufe der Zeit stark abgenutzte und überformte Einrichtung aus den 70er Jahren wurde zusammen mit der Erdgeschossfassade vollständig zurückgebaut. Anschließend wurde die Offizin räumlich neu gefasst und neben zusätzlicher Deckenhöhe auch mit einer modernen Beleuchtung versehen. Die sorgfältig horizontal angeordneten weißen Einbauten verschmelzen mit den kontrastierend dunklen Wandflächen zu einem Raumeindruck, der eine angenehme Ruhe und angemessene Seriosität ausstrahlt.</p>
                     <p>Sämtliche Umbauarbeiten wurden während laufenden Betriebs durchgeführt.</p>
                 </div>
+                <div class="projekt-text-block projekt-abschluss" id="projektAbschluss">
+                    <nav class="projekt-nav" id="projektNav" aria-label="Weitere Projekte"></nav>
+                </div>
             </div>
 
         </div>
@@ -323,6 +377,7 @@
         <a href="../../kontakt.html">Kontakt</a>
     </nav>
 
+    <script src="../../projekte.js"></script>
     <script>
     const BILDANZAHL = 17;  // ← anpassen
     // Alt-Text der Bilder: Projekttitel, Kurzbeschreibung, Büro
@@ -388,7 +443,12 @@
         const wraps = Array.from(bilderSpalte.querySelectorAll('.bild-wrap:not([style*="none"]), .projekt-text-block'));
         // Mobil: Projektdaten unten als letzte Station, danach geht es wieder nach oben
         const infoUnten = document.querySelector('.projekt-info');
-        if (window.innerWidth <= 900 && infoUnten) wraps.push(infoUnten);
+        const abschluss = document.getElementById('projektAbschluss');
+        if (window.innerWidth <= 900 && infoUnten) {
+            if (abschluss && wraps.includes(abschluss)) wraps.splice(wraps.indexOf(abschluss), 1);
+            wraps.push(infoUnten);
+            if (abschluss) wraps.push(abschluss);
+        }
         const i = wraps.indexOf(wrap);
         if (i < 0 || wraps.length < 2) return;
         const ziel = wraps[(i + 1) % wraps.length];
@@ -428,11 +488,35 @@
         block.addEventListener('click', () => zumNaechstenBild(block));
     })();
 
+
+    // Abschluss (Team + Projektnavigation) hinter das letzte Bild setzen
+    (function () {
+        const block = document.getElementById('projektAbschluss');
+        if (!block) return;
+        bilderSpalte.appendChild(block);
+        block.addEventListener('click', e => { if (!e.target.closest('a')) zumNaechstenBild(block); });
+        const nav = document.getElementById('projektNav');
+        if (!nav || typeof PROJEKTE === 'undefined') return;
+        const ordner = location.pathname.split('/').filter(Boolean).slice(-2, -1)[0];
+        const i = PROJEKTE.findIndex(p => p.ordner === ordner);
+        if (i < 0 || PROJEKTE.length < 2) return;
+        const vor = PROJEKTE[(i - 1 + PROJEKTE.length) % PROJEKTE.length];
+        const nach = PROJEKTE[(i + 1) % PROJEKTE.length];
+        const titel = p => p.titel.split('|')[0].trim();
+        const link = (p, klasse, label) =>
+            '<a class="' + klasse + '" href="../' + p.ordner + '/index.html">' +
+            '<span class="nav-bild"><img src="../' + p.ordner + '/bilder/DCA-Titelbild.jpg" alt="' + titel(p) + '" loading="lazy"></span>' +
+            '<span class="nav-label">' + label + '</span><span class="nav-titel">' + titel(p) + '</span></a>';
+        nav.innerHTML = link(vor, 'vorheriges', '&#8592; Vorheriges Projekt') + link(nach, 'naechstes', 'Nächstes Projekt &#8594;');
+    })();
+
     // Projekttext genau so breit wie der Titel oben: beginnt bündig mit dem D, endet spätestens am N
     function textAnTitelAusrichten() {
-        const block = document.getElementById('projektText');
         const h1 = document.querySelector('#site-header h1');
-        if (!block || !h1) return;
+        if (!h1) return;
+        ['projektText'].forEach(id => { const block = document.getElementById(id); if (block) bausteinAusrichten(block, h1); });
+    }
+    function bausteinAusrichten(block, h1) {
         block.style.width = ''; block.style.maxWidth = ''; block.style.transform = '';
         if (window.innerWidth <= 900) return;
         const r = document.createRange();
@@ -449,6 +533,21 @@
         const verschiebung = new DOMMatrix(getComputedStyle(block).transform).m41;
         block.style.transform = 'translateX(' + (verschiebung + links - block.getBoundingClientRect().left) + 'px)';
     }
+    // Vorschaubilder: ganzes Bild ohne Anschnitt, beide gleich hoch, zusammen so breit wie der Abschluss
+    function abschlussAnBildAusrichten() {
+        const nav = document.getElementById('projektNav');
+        if (!nav) return;
+        const bilder = Array.from(nav.querySelectorAll('.nav-bild img'));
+        if (bilder.length < 2 || bilder.some(i => !i.complete || !i.naturalWidth)) return;
+        const abstand = parseFloat(getComputedStyle(nav).columnGap) || 0;
+        const breite = nav.clientWidth - abstand;
+        const summe = bilder.reduce((s, i) => s + i.naturalWidth / i.naturalHeight, 0);
+        const hoehe = Math.min(breite / summe, window.innerHeight * (window.innerWidth > 900 ? 0.45 : 0.3));
+        bilder.forEach(i => { i.style.height = hoehe + 'px'; i.style.width = (hoehe * i.naturalWidth / i.naturalHeight) + 'px'; });
+    }
+    window.addEventListener('load', abschlussAnBildAusrichten);
+    window.addEventListener('resize', abschlussAnBildAusrichten);
+    setTimeout(() => document.querySelectorAll('#projektNav img').forEach(i => i.addEventListener('load', abschlussAnBildAusrichten)), 0);
     textAnTitelAusrichten();
     window.addEventListener('resize', textAnTitelAusrichten);
     window.addEventListener('load', textAnTitelAusrichten);
@@ -579,6 +678,8 @@
             erstesBild.after(kopf);
             const text = document.getElementById('projektText');
             if (text) kopf.after(text);
+            const abschluss = document.getElementById('projektAbschluss');
+            if (abschluss) info.after(abschluss);
         } else if (!mobil && kopf) {
             // zurück in die linke Spalte, wenn das Fenster breiter wird
             const unter = kopf.querySelector('.untertitel');
@@ -586,6 +687,8 @@
             const titel = kopf.querySelector('h2');
             if (titel) info.prepend(titel);
             kopf.remove();
+            const abschluss = document.getElementById('projektAbschluss');
+            if (abschluss) bilderSpalteEl.appendChild(abschluss);
         }
     }
     // Nach dem Befüllen der Galerie ausführen
