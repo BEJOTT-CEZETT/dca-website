@@ -59,7 +59,8 @@
         <a href="kontakt.html">Kontakt</a>
     </nav>
 
-    <script src="projekte.js?v=202611271922"></script>
+    <script src="projekte.js?v=202612191215"></script>
+    <script src="saison.js?v=202612191215"></script>
     <script>
     const grid = document.getElementById('grid');
     grid.innerHTML = '';
@@ -76,6 +77,7 @@
         `;
         grid.appendChild(thumb);
     });
+    saisonKachelEinfuegen(grid);
 
     // Raster zeilenweise füllen: Projekt 1 links oben, 2 rechts daneben usw.
     // Die Spaltenzahl kommt weiter aus style.css (4 / 3 / 2 je nach Bildschirmbreite).

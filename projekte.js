@@ -50,6 +50,24 @@ const HERO_BILDER = [
 ];
 
 // ============================================
+// SAISON-KACHEL (Weihnachtsgruß)
+// Steht vor dem ersten Projekt, öffnet beim Klick ein Overlay.
+// Ausblenden: aktiv auf false setzen, oder "bis" ist überschritten.
+// Nächstes Jahr: Bild in projekte/000-XMAS/bilder tauschen, Datum anpassen.
+// ============================================
+const SAISON_KACHEL = {
+    aktiv: true,
+    bis: "2027-01-06",
+    titel: "Weihnachtsgruß | 2026",
+    vorschau: "projekte/000-XMAS/bilder/DCA-Titelbild.jpg",
+    bild: "projekte/000-XMAS/bilder/DCA-Weihnachten-2026.jpg",
+    breite: 1531,
+    hoehe: 2000,
+    anker: "weihnachtsgruss",
+    alt: "Donnerhack Czempiel Architekten wünschen erholsame Feiertage und alles Gute für das Jahr 2027! Lisa Donnerhack und Bartosz Czempiel"
+};
+
+// ============================================
 // PROJEKTLISTE
 // Reihenfolge hier = Reihenfolge auf der Startseite
 // Neues Projekt: Block kopieren und einfügen
